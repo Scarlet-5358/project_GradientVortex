@@ -31,6 +31,12 @@ const square_speed_min = 0.6;
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 ctx.translate(canvas_width / 2, canvas_height / 2); // set center
+canvas.addEventListener("click", (event) => {   // add click envet
+    const x = event.offsetX;
+    const y = event.offsetY;
+    ctx.resetTransform();
+    ctx.translate(x, y);
+});
 
 // ==================== Time ====================
 
@@ -41,8 +47,8 @@ let lastTime = 0;
 // clear Background with target color
 function clearBackground(color) {
     ctx.fillStyle = color;
-    ctx.fillRect(-canvas_width / 2, -canvas_height / 2, 
-        canvas_width, canvas_height);
+    ctx.fillRect(-canvas_width, -canvas_height, 
+        canvas_width * 2, canvas_height * 2);
 }
 
 function drawSquare(ctx, size, color, angle) {
