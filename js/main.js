@@ -38,7 +38,8 @@ canvas.addEventListener("click", (event) => {   // add click envet
     ctx.translate(x, y);
 });
 
-let astra = new Astra(50, -200, 200, 20, ctx);
+let astra = new Astra(astra_num, astra_speed_min, astra_speed_max,
+    astra_route_min, astra_route_max, astra_offset_range, ctx);
 
 // ==================== Time ====================
 
