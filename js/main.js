@@ -38,6 +38,8 @@ canvas.addEventListener("click", (event) => {   // add click envet
     ctx.translate(x, y);
 });
 
+let astra = new Astra(50, -200, 200, 20, ctx);
+
 // ==================== Time ====================
 
 let lastTime = 0;
@@ -92,9 +94,11 @@ function animation(timestamp) {   // declare main function
     // update current frame
     const deltaTime = (timestamp - lastTime) / 1000;;
     lastTime = timestamp;
+    astra.updateAstra(deltaTime, ctx);
 
     // Begin drawing
     clearBackground(BLACK);
+    astra.drawAstra(ctx);
     draw(deltaTime);
     // End drawing
 
